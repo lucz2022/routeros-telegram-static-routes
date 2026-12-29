@@ -83,14 +83,16 @@
     :set line [:pick $line 0 ([:len $line] - 1)]
   }
 
-  :if (([:len $line] > 0) && ([:pick $line 0 1] != "#") && ([:find $line "/"] != nil)) do={
-    :if ([:find $line ":"] = nil) do={
-      :if ([:find $line "."] != nil) do={
-        :set ($wanted4->$line) true
-        :set ipv4Count ($ipv4Count + 1)
+  :if (([:len $line] > 0) && ([:pick $line 0 1] != "#") && ([:typeof [:find $line "/"]] != "nil")) do={
+    :if ([:typeof [:find $line ":"]] = "nil") do={
+      :if ([:typeof [:find $line "."]] != "nil") do={
+        :if ([:typeof ($wanted4->$line)] = "nothing") do={
+          :set ($wanted4->$line) true
+          :set ipv4Count ($ipv4Count + 1)
+        }
       }
     } else={
-      :if ($syncIpv6 = true) do={
+      :if (($syncIpv6 = true) && ([:typeof ($wanted6->$line)] = "nothing")) do={
         :set ($wanted6->$line) true
         :set ipv6Count ($ipv6Count + 1)
       }
